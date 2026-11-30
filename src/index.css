@@ -1,138 +1,145 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-canvas: #141415;
-  --color-surface: #1c1a18;
-  --color-surface-elevated: #262421;
-  --color-ink: #ededed;
-  --color-ink-muted: #aaa398;
-  --color-accent: #FF5A36;
-  --color-accent-hover: #FF7050;
-}
-
 @layer base {
-  html {
-    background-color: #141415;
-    color: #ededed;
+  :root {
+    --font-bodoni: "Bodoni Moda", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000000;
+    color: #f4f2ed;
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
-    color-scheme: dark;
+    caret-color: #f4f2ed;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
-  body {
-    background-color: #141415;
-    color: #ededed;
-    overflow-x: hidden;
-    letter-spacing: 0.01em;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    text-wrap: balance;
-  }
-
-  :focus-visible {
-    outline: 2px solid #FF5A36;
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 1.5px solid #f4f2ed;
     outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  ::selection {
-    background-color: rgba(255, 90, 54, 0.28);
-    color: #ededed;
-  }
-
-  input,
-  textarea {
-    caret-color: #FF5A36;
-  }
-
-  a,
-  button {
-    text-underline-offset: 4px;
-  }
-
-  /* Custom scrollbars aligned with the warm graphite canvas */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #141415;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(170, 163, 152, 0.22);
-    border-radius: 3px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(170, 163, 152, 0.38);
   }
 }
 
-/* 3D card and door perspective helpers */
-.perspective-1200 {
-  perspective: 1200px;
+.font-bodoni {
+  font-family: var(--font-bodoni);
 }
 
-.preserve-3d {
-  transform-style: preserve-3d;
+.font-mono-tech {
+  font-family: var(--font-mono);
 }
 
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+/* Themed dark scrollbar for internal deck sheet scrolling */
+.deck-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e2e #050505;
+}
+.deck-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.deck-scroll::-webkit-scrollbar-track {
+  background: #050505;
+}
+.deck-scroll::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+}
+.deck-scroll::-webkit-scrollbar-thumb:hover {
+  background: #555555;
 }
 
-/* Hide scrollbars cleanly on draggable tracks */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Skip to content link */
-.skip-to-content {
-  position: fixed;
-  top: -120px;
-  left: 16px;
-  z-index: 100;
-  padding: 10px 16px;
-  background-color: #ededed;
-  color: #141415;
-  font-weight: 500;
-  border-radius: 6px;
-  transition: top 150ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.skip-to-content:focus {
-  top: 16px;
-}
-
-/* Clean printing styles for Resume / PDF export */
-@media print {
-  body {
-    background-color: #ffffff !important;
-    color: #111827 !important;
+@keyframes marqueeLeft {
+  from {
+    transform: translate3d(0, 0, 0);
   }
-  header, footer, .skip-to-content {
-    display: none !important;
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.skill-marquee-viewport {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.skill-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.skill-marquee-left {
+  animation: marqueeLeft var(--marquee-duration, 36s) linear infinite;
+}
+
+.skill-marquee-right {
+  animation: marqueeRight var(--marquee-duration, 36s) linear infinite;
+}
+
+/* Hovering or keyboard-focusing any card pauses horizontal motion immediately */
+.skill-marquee-viewport:hover .skill-marquee-track,
+.skill-marquee-viewport:focus-within .skill-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Tactile card pop-up effect on hover */
+.work-marquee-card {
+  position: relative;
+  z-index: 1;
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    background-color 280ms ease,
+    box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-marquee-card:hover,
+.work-marquee-card:focus-visible {
+  z-index: 30;
+  transform: translate3d(0, -12px, 0) scale(1.05);
+  border-color: #f4f2ed;
+  background-color: #0d0d0d;
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.95);
+}
+
+@keyframes cardPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.page-card-in {
+  animation: cardPopIn 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-marquee-left,
+  .skill-marquee-right,
+  .page-card-in {
+    animation: none;
+  }
+  .skill-marquee-track {
+    flex-wrap: wrap;
+    width: 100%;
   }
 }
