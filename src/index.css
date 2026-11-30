@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #141415;
+  --color-surface: #1c1a18;
+  --color-surface-elevated: #262421;
+  --color-ink: #ededed;
+  --color-ink-muted: #aaa398;
+  --color-accent: #FF5A36;
+  --color-accent-hover: #FF7050;
+}
+
+@layer base {
+  html {
+    background-color: #141415;
+    color: #ededed;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: #141415;
+    color: #ededed;
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FF5A36;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: rgba(255, 90, 54, 0.28);
+    color: #ededed;
+  }
+
+  input,
+  textarea {
+    caret-color: #FF5A36;
+  }
+
+  a,
+  button {
+    text-underline-offset: 4px;
+  }
+
+  /* Custom scrollbars aligned with the warm graphite canvas */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #141415;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(170, 163, 152, 0.22);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(170, 163, 152, 0.38);
+  }
+}
+
+/* 3D card and door perspective helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Hide scrollbars cleanly on draggable tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Skip to content link */
+.skip-to-content {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background-color: #ededed;
+  color: #141415;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: top 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skip-to-content:focus {
+  top: 16px;
+}
+
+/* Clean printing styles for Resume / PDF export */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+  }
+  header, footer, .skip-to-content {
+    display: none !important;
+  }
+}
